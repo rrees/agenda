@@ -10,3 +10,6 @@ create-migration migration_name:
 
 deploy:
 	flyctl deploy
+
+format:
+	ruff format app
