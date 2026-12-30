@@ -1,0 +1,34 @@
+{% extends 'default.html' %}
+
+{% block title %}Upcoming{% endblock %}
+
+{% block content %}
+<div class="container-fluid py-4">
+    <h1 class="mb-4">Upcoming agenda items</h1>
+
+    {% if agenda_items %}
+    <div class="table-responsive">
+        <table class="table table-striped">
+            <thead>
+                <tr>
+                    <th scope="col">Date</th>
+                    <th scope="col">Name</th>
+                    <th scope="col">Notes</th>
+                </tr>
+            </thead>
+            <tbody>
+                {% for item in agenda_items %}
+                <tr>
+                    <td>{{ item.occurrence_date }}</td>
+                    <td>{{ item.name }}</td>
+                    <td>{{ item.notes or "" }}</td>
+                </tr>
+                {% endfor %}
+            </tbody>
+        </table>
+    </div>
+    {% else %}
+    <p class="text-body-secondary">No upcoming agenda items.</p>
+    {% endif %}
+</div>
+{% endblock %}

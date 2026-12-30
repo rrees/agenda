@@ -1,15 +1,17 @@
 ALL = """SELECT *
-FROM agenda"""
+FROM agenda
+ORDER BY occurrence_date ASC, id ASC"""
 
 UPCOMING = """SELECT *
 FROM agenda
-WHERE occurrance_date >= CURRENT_DATE"""
+WHERE occurrence_date >= CURRENT_DATE
+ORDER BY occurrence_date ASC, id ASC"""
 
 CREATE = """INSERT INTO agenda (
 name,
-occurrance_date
+occurrence_date
 ) VALUES (
 	%(name)s,
-	%(occurrance_date)s
+	%(occurrence_date)s
 )
 RETURNING id"""
