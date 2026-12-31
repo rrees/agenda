@@ -9,9 +9,11 @@ ORDER BY occurrence_date ASC, id ASC"""
 
 CREATE = """INSERT INTO agenda (
 name,
-occurrence_date
+occurrence_date,
+end_date
 ) VALUES (
 	%(name)s,
-	%(occurrence_date)s
+	%(occurrence_date)s,
+	%(end_date)s
 )
 RETURNING id"""

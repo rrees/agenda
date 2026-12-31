@@ -1,0 +1,21 @@
+
+<div class="table-responsive">
+    <table class="table table-striped">
+        <thead>
+            <tr>
+                <th scope="col">Date</th>
+                <th scope="col">Name</th>
+                <th scope="col">Notes</th>
+            </tr>
+        </thead>
+        <tbody>
+            {% for item in agenda_items %}
+            <tr>
+                <td>{{ item.occurrence_date }}{% if item.end_date %} to {{item.end_date}}{% endif %}</td>
+                <td>{{ item.name }}</td>
+                <td>{{ item.notes or "" }}</td>
+            </tr>
+            {% endfor %}
+        </tbody>
+    </table>
+</div>

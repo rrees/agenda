@@ -2,9 +2,9 @@ from .connection import connect
 from . import sql
 
 
-def add(name, occurrence_date):
+def add(name, occurrence_date, end_date=None):
 
-    data = dict(name=name, occurrence_date=occurrence_date)
+    data = dict(name=name, occurrence_date=occurrence_date, end_date=end_date)
 
     with connect() as conn:
         with conn.cursor() as cursor:

@@ -4,7 +4,8 @@ from app.repositories import agenda
 
 
 def front_page():
-    return flask.render_template("index.html")
+    agenda_items = agenda.upcoming(limit=10)
+    return flask.render_template("index.html", agenda_items=agenda_items)
 
 def upcoming():
     agenda_items = agenda.upcoming()

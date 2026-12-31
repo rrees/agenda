@@ -1,10 +1,17 @@
 {% extends 'default.html' %}
 
-{% block navbar %}
-{% endblock %}
 
 {% block content %}
-<div class="container-fluid">
-    <p><em>Hello</em> <strong>world</strong></p>
+<div class="container">
+    <h1>Agenda</h1>
+
+    {% if agenda_items %}
+    {% include 'fragments/agenda-table.html' %}
+
+    <p><a href="{{url_for('upcoming')}}">See all upcoming items</a></p>
+
+    {% else %}
+    <p class="text-body-secondary">No upcoming agenda items.</p>
+    {% endif %}
 </div>
 {% endblock %}
