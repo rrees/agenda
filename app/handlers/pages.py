@@ -21,3 +21,19 @@ def all():
 def add():
     form = AgendaItemForm()
     return flask.render_template("add.html", form=form)
+
+
+def edit(external_id):
+    item = agenda.get_by_external_id(external_id)
+    if not item:
+        flask.abort(404)
+
+    form = AgendaItemForm(
+        data={
+            "name": item["name"],
+            "occurrence_date": item["occurrence_date"],
+            "end_date": item["end_date"],
+            "notes": item["notes"],
+        }
+    )
+    return flask.render_template("edit.html", form=form, item=item)
