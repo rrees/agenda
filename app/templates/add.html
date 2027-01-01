@@ -1,0 +1,49 @@
+{% extends 'default.html' %}
+
+{% block title %}Add agenda item{% endblock %}
+
+{% block content %}
+<div class="container py-4">
+    <h1 class="mb-4">Add agenda item</h1>
+
+    <form method="POST" action="{{ url_for('add_agenda_item_form') }}" class="col-lg-8">
+        <div class="mb-3">
+            <label class="form-label" for="{{ form.name.id }}">{{ form.name.label.text }}</label>
+            {{ form.name(class_="form-control", id=form.name.id) }}
+            {% if form.name.errors %}
+            <div class="text-danger small mt-1">{{ form.name.errors | join(', ') }}</div>
+            {% endif %}
+        </div>
+
+        <div class="mb-3">
+            <label class="form-label" for="{{ form.occurrence_date.id }}">{{ form.occurrence_date.label.text }}</label>
+            {{ form.occurrence_date(class_="form-control", id=form.occurrence_date.id, type="date") }}
+            {% if form.occurrence_date.errors %}
+            <div class="text-danger small mt-1">{{ form.occurrence_date.errors | join(', ') }}</div>
+            {% endif %}
+        </div>
+
+        <div class="mb-3">
+            <label class="form-label" for="{{ form.end_date.id }}">{{ form.end_date.label.text }}</label>
+            {{ form.end_date(class_="form-control", id=form.end_date.id, type="date") }}
+            <div class="form-text">Optional.</div>
+            {% if form.end_date.errors %}
+            <div class="text-danger small mt-1">{{ form.end_date.errors | join(', ') }}</div>
+            {% endif %}
+        </div>
+
+        <div class="mb-3">
+            <label class="form-label" for="{{ form.notes.id }}">{{ form.notes.label.text }}</label>
+            {{ form.notes(class_="form-control", id=form.notes.id, rows="4") }}
+            {% if form.notes.errors %}
+            <div class="text-danger small mt-1">{{ form.notes.errors | join(', ') }}</div>
+            {% endif %}
+        </div>
+
+        <div class="d-flex gap-2">
+            <button type="submit" class="btn btn-primary">Add item</button>
+            <a class="btn btn-outline-secondary" href="{{ url_for('upcoming') }}">Cancel</a>
+        </div>
+    </form>
+</div>
+{% endblock %}
